@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Available Courses</title>
+</head>
+<body>
+<h1>Available Courses</h1>
+
+<table border="1">
+    <tr>
+        <th>Course Code</th>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Platform</th>
+    </tr>
+    <tr th:each="course : ${courses}">
+        <td th:text="${course.courseCode}"></td>
+        <td th:text="${course.title}"></td>
+        <td th:text="${course.courseType}"></td> <!-- now works -->
+        <td th:text="${course.platform != null ? course.platform : '-'}"></td>
+    </tr>
+</table>
+
+<a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>

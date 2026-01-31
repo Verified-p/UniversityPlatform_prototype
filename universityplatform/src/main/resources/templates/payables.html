@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lecturer Payments</title>
+</head>
+<body>
+<h1>Lecturer Payments</h1>
+
+<h2>Full-Time Lecturers</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Salary</th>
+    </tr>
+    <tr th:each="lecturer : ${fullTimeLecturers}">
+        <td th:text="${lecturer.name}"></td>
+        <td th:text="${lecturer.salary}"></td>
+    </tr>
+</table>
+
+<h2>Part-Time Lecturers</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Hours Worked</th>
+        <th>Rate per Hour</th>
+        <th>Payment Amount</th>
+    </tr>
+    <tr th:each="lecturer : ${partTimeLecturers}">
+        <td th:text="${lecturer.name}"></td>
+        <td th:text="${lecturer.hoursWorked}"></td>
+        <td th:text="${lecturer.ratePerHour}"></td>
+        <td th:text="${lecturer.hoursWorked * lecturer.ratePerHour}"></td>
+    </tr>
+</table>
+
+<a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>

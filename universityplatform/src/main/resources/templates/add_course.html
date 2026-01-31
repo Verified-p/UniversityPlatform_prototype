@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Course</title>
+</head>
+<body>
+<h1>Add Course</h1>
+<form action="#" th:action="@{/admin/add-course}" th:object="${course}" method="post">
+    <label>Course Code:</label>
+    <input type="text" name="courseCode"/><br/>
+    <label>Title:</label>
+    <input type="text" name="title"/><br/>
+    <label>Type:</label>
+    <select name="courseType">
+        <option value="COURSE">Full Course</option>
+        <option value="ONLINE">Online Course</option>
+    </select><br/>
+    <label>Platform (for online courses):</label>
+    <input type="text" name="platform"/><br/>
+    <button type="submit">Add Course</button>
+</form>
+<a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>

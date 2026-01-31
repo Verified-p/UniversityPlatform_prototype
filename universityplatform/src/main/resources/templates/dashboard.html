@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome to University Platform</h1>
+
+<p>
+    Logged in as: 
+    <strong th:text="${student.name}"></strong>
+    <span th:if="${isAdmin}">(Admin)</span>
+</p>
+
+<h2>Main Menu</h2>
+
+<ul>
+    <!-- STUDENT LINKS -->
+    <li th:if="${!isAdmin}">
+        <a href="/courses">View Courses</a>
+    </li>
+    <li th:if="${!isAdmin}">
+        <a href="/lecturer/payables">View Lecturer Payments</a>
+    </li>
+
+    <!-- ADMIN LINKS -->
+    <li th:if="${isAdmin}">
+        <a href="/admin/students">View All Students</a>
+    </li>
+    <li th:if="${isAdmin}">
+        <a href="/admin/add-course">Add Course</a>
+    </li>
+    <li th:if="${isAdmin}">
+        <a href="/admin/add-lecturer">Add Lecturer</a>
+    </li>
+    <li th:if="${isAdmin}">
+        <a href="/admin/payables">View Lecturer Payments</a>
+    </li>
+</ul>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
